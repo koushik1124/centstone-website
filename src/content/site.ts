@@ -87,10 +87,10 @@ export function getGoogleMapsSearchUrl(address: string): string {
 }
 
 export const LEGAL_LINKS = [
-  { label: 'Privacy Policy', href: 'https://centstone.com/privacy-policy/' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
   {
     label: 'Terms and Conditions',
-    href: 'https://centstone.com/terms-and-conditions/',
+    href: '/terms-and-conditions',
   },
-  { label: 'Unsubscribe', href: 'https://centstone.com/unsubscribe/' },
+  { label: 'Unsubscribe', href: '/unsubscribe' },
 ] as const;

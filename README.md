@@ -1,6 +1,8 @@
 # Centstone Services
 
-A staffing website for employers deciding how to hire and candidates looking for work. The site brings service comparisons, nine industry guides, job search and recruiter contact into 19 public pages, with a custom 404 page for missing routes.
+**[Live website](https://centstone-website.vercel.app/)**
+
+A staffing website for employers deciding how to hire and candidates looking for work. The site brings service comparisons, nine industry guides, job search and recruiter contact into 22 public pages, with a custom 404 page for missing routes.
 
 ![Centstone homepage with Hire Talent and Find Jobs actions beside a healthcare professional](docs/screenshots/homepage.webp)
 
@@ -38,7 +40,7 @@ Two tasks on the original site required visitors to find another path after choo
 
 ### Employers
 
-Choose **Hire Talent** to compare contract, contract-to-direct and direct hiring. At `/services#hiring-selector`, three questions about duration, hiring goals and evaluation lead to a recommendation without collecting personal details. **Share requirements** carries a suggested model into the inquiry so employers can focus on the role.
+Choose **Hire Talent** to go directly to the employer inquiry section on the homepage (`/#inquiry`). To compare hiring models, open **Services**. At `/services#hiring-selector`, three questions about duration, hiring goals and evaluation lead to a recommendation without collecting personal details. **Share requirements** carries a suggested model into the inquiry so employers can focus on the role.
 
 ![The hiring model selector with Temporary project selected for the first question](docs/screenshots/hiring-model.webp)
 
@@ -114,7 +116,7 @@ Both handlers validate input, check browser origins, reject honeypot submissions
 
 **Testing with credentials can send real email.** Use controlled test inboxes and synthetic data. The unit tests mock delivery and do not need a Resend key.
 
-Google Maps searches, Centstone’s privacy policy, terms and unsubscribe pages are outbound links. Email and telephone links use the visitor’s device. These destinations require no additional API keys.
+Privacy Policy, Terms and Conditions and Unsubscribe are internal pages. The policy and terms are demonstration drafts pending owner approval. Unsubscribe opens a prefilled email for visitors to review and send manually. It does not change a mailing list automatically. Google Maps links open an external service. Email and telephone links use the visitor’s device.
 
 ## Verification
 
@@ -129,7 +131,7 @@ npm run build
 
 Type checking, linting and the production build passed. **42 unit tests passed** across hiring recommendations, job filtering and pagination, inquiry handling and resume processing.
 
-Separate local Chrome checks using Playwright covered all 19 public pages and the custom 404 at nine viewport sizes from 360 × 800 to 1920 × 1080. Interaction checks included keyboard navigation, reduced motion, browser history, editable resume defaults and mocked retries. Playwright is not installed by `npm ci`.
+Local Chrome checks with Playwright covered all 22 public pages and the custom 404 on desktop, tablet and mobile. They included footer navigation, keyboard use, reduced motion, browser history and form checks with mocked responses. Playwright is not installed by `npm ci`.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for asset attribution and bundled font licensing.
 

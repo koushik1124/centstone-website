@@ -111,10 +111,7 @@ export default function Footer() {
           <ul className="footer-legal" aria-label="Legal and preferences">
             {LEGAL_LINKS.map(({ label, href }) => (
               <li key={label}>
-                <a href={href}>
-                  {label} <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> (external page on centstone.com)</span>
-                </a>
+                <Link href={href}>{label}</Link>
               </li>
             ))}
           </ul>

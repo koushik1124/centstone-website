@@ -1564,11 +1564,6 @@ nav a[aria-current="page"]:not(:last-child) {
   color: var(--color-accent);
 }
 
-/* Footer legal subtle external arrow */
-.footer-legal a {
-  gap: 0.28em;
-}
-
 @media (width < 60rem) {
   .contact-paths-grid,
   .office-directory {

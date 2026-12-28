@@ -1,0 +1,65 @@
+.page {
+  max-width: 47rem;
+  padding-block: clamp(1rem, 2.5vw, 3rem) clamp(3rem, 5vw, 5rem);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.7;
+  letter-spacing: -0.012em;
+}
+
+.page nav { margin-bottom: 1rem; }
+.page nav a { font-size: inherit; }
+
+.page h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.3vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.intro {
+  margin-top: 1rem;
+  color: var(--color-deep-teal);
+  font-weight: 550;
+}
+
+.note {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-deep-teal);
+}
+
+.page section { margin-top: clamp(1.5rem, 2.5vw, 2.25rem); }
+
+.page h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+}
+
+.page h2 span {
+  color: var(--color-accent);
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.page p a {
+  color: var(--color-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.page p a:hover { color: var(--color-accent-hover); }
+.page section > a {
+  margin-top: 1rem;
+  color: var(--color-paper);
+  font-size: 1.0625rem;
+  text-align: center;
+}
