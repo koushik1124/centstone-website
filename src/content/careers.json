@@ -1,0 +1,197 @@
+{
+  "snapshotDate": "2026-12-28",
+  "jobs": [
+    {
+      "id": "sample-1",
+      "title": "Registered Nurse — Labor & Delivery",
+      "city": "Fort Defiance",
+      "state": "AZ",
+      "type": "Travel contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-2",
+      "title": "Registered Nurse — Primary Care Case Management",
+      "city": "Juneau",
+      "state": "AK",
+      "type": "Contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-3",
+      "title": "Radiation Therapist — Radiation Oncology",
+      "city": "Chico",
+      "state": "CA",
+      "type": "Contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-4",
+      "title": "Manager of Diagnostic Imaging",
+      "city": "Mt Vernon",
+      "state": "WA",
+      "type": "Contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-5",
+      "title": "Registered Nurse — Float Pool",
+      "city": "Fort Defiance",
+      "state": "AZ",
+      "type": "Travel contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-6",
+      "title": "Registered Nurse — Operating Room",
+      "city": "Watertown",
+      "state": "NY",
+      "type": "Contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-7",
+      "title": "Registered Nurse — Emergency Department",
+      "city": "Utica",
+      "state": "NY",
+      "type": "Contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-8",
+      "title": "Registered Nurse — Labor & Delivery",
+      "city": "Sidney",
+      "state": "MT",
+      "type": "Travel contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-9",
+      "title": "Pharmacist — Hospital Pharmacy",
+      "city": "Lebanon",
+      "state": "OR",
+      "type": "Contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-10",
+      "title": "PIC Pharmacy Manager",
+      "city": "Washington",
+      "state": "IA",
+      "type": "Travel contract",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-11",
+      "title": "Nurse Manager — Emergency Department",
+      "city": "Brooklyn",
+      "state": "NY",
+      "type": "Permanent",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-12",
+      "title": "Registered Nurse — Charge Nurse",
+      "city": "Bethel",
+      "state": "AK",
+      "type": "Permanent",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-13",
+      "title": "Registered Nurse — Specialty Clinic",
+      "city": "Bethel",
+      "state": "AK",
+      "type": "Permanent",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-14",
+      "title": "Licensed Practical Nurse — Women's Health Case Manager",
+      "city": "Bethel",
+      "state": "AK",
+      "type": "Permanent",
+      "sourcePage": 1
+    },
+    {
+      "id": "sample-15",
+      "title": "Registered Respiratory Therapist",
+      "city": "Craig",
+      "state": "CO",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-16",
+      "title": "Registered Nurse — Emergency Room",
+      "city": "Alamosa",
+      "state": "CO",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-17",
+      "title": "Registered Nurse — Medical Surgical",
+      "city": "Alamosa",
+      "state": "CO",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-18",
+      "title": "Paramedic",
+      "city": "Alamosa",
+      "state": "CO",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-19",
+      "title": "Registered Nurse — Obstetrics",
+      "city": "Alamosa",
+      "state": "CO",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-20",
+      "title": "CT / X-Ray Technologist",
+      "city": "Alamosa",
+      "state": "CO",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-21",
+      "title": "Physical Therapist",
+      "city": "Alamosa",
+      "state": "CO",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-22",
+      "title": "Pharmacist — Hospital Pharmacy",
+      "city": "Grants",
+      "state": "NM",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-23",
+      "title": "Registered Nurse — Neuro ICU",
+      "city": "Honolulu",
+      "state": "HI",
+      "type": "Permanent",
+      "sourcePage": 2
+    },
+    {
+      "id": "sample-24",
+      "title": "Occupational Therapist — Pediatric Outpatient",
+      "city": "Lake Havasu City",
+      "state": "AZ",
+      "type": "Permanent",
+      "sourcePage": 2
+    }
+  ]
+}

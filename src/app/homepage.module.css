@@ -1,0 +1,112 @@
+.why {
+  display: grid;
+  grid-template-columns: 45% 50%;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: clamp(2.5rem, 5vw, 6rem);
+  border-bottom: 1px solid var(--color-divider);
+  letter-spacing: -.025em;
+}
+.why h2 {
+  font-size: clamp(2.1rem, 4.6vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -.052em;
+  font-weight: 800;
+}
+.why h3 {
+  margin-block: 1em .8em;
+  font-size: clamp(1.35rem, 2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+.why ul {
+  display: grid;
+  gap: clamp(.85rem, 1.2vw, 1.5rem);
+}
+.why li {
+  display: flex;
+  gap: .85em;
+  font-size: clamp(1rem, 1.4vw, 1.6rem);
+  font-weight: 550;
+  line-height: 1.4;
+}
+.why svg { flex: none; width: 1.35em; height: 1.35em; color: var(--color-accent); }
+.why button {
+  text-align: left;
+  margin-top: 1.8em;
+  font-size: clamp(1rem, 1.32vw, 1.5rem);
+  line-height: 1.55;
+}
+.why strong { display: block; color: var(--color-accent); font-weight: 750; }
+.why strong span { display: inline-block; margin-left: .2em; }
+.why button:hover strong { color: var(--color-accent-hover); }
+.why button:active strong { color: var(--color-accent-pressed); }
+
+/* Both audiences contribute to layout, even when one wraps onto more lines. */
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; }
+.stack > [aria-hidden="true"] { opacity: 0; pointer-events: none; user-select: none; }
+.photos { position: relative; aspect-ratio: 1.12; width: 100%; }
+.photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.photos img:last-child[aria-hidden="true"] { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stack > * { transition: opacity 350ms ease-out 250ms; }
+  .stack > [aria-hidden="true"] { transition: opacity 250ms ease-in; }
+  .photos img:last-child { transition: opacity 600ms ease-in-out; }
+  .why strong span { transition: transform 180ms var(--ease); }
+  .why button:is(:hover, :focus-visible) strong span { transform: translateX(.22em); }
+}
+
+.clients {
+  padding-block: clamp(2.5rem, 4vw, 5rem);
+  text-align: center;
+  background: var(--color-paper);
+}
+.clients h2 {
+  font-size: clamp(1.75rem, 2.85vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.clients ul {
+  margin-top: clamp(1.5rem, 2.6vw, 3rem);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  row-gap: 1.75rem;
+  font-size: clamp(1rem, 1.25vw, 1.375rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  color: var(--color-deep-teal);
+}
+.clients li {
+  flex: 0 0 20%;
+  padding-inline: .4rem;
+  text-wrap: balance;
+}
+.clients img {
+  width: min(100%, 16rem);
+  aspect-ratio: 310 / 163;
+  margin: 0 auto .8rem;
+  object-fit: contain;
+}
+/* The purple field fills the entire source canvas, unlike the other marks. */
+.clients .quest { padding: min(7%, 1.125rem); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .clients img { transition: transform 200ms var(--ease); }
+  .clients li:hover img { transform: scale(1.03); }
+}
+@media (width < 70rem) {
+  .clients li { flex-basis: calc(100% / 3); }
+}
+@media (width < 56rem) {
+  .why { grid-template-columns: 1fr; gap: 1.5rem; }
+  .photos { aspect-ratio: 1.55; }
+  .why li { font-size: clamp(1rem, 3vw, 1.25rem); }
+}
+@media (width < 36rem) {
+  .photos { aspect-ratio: 1.2; }
+  .clients li { flex-basis: 50%; }
+}

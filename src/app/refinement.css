@@ -1,0 +1,403 @@
+/* Full-bleed interior photography */
+.services-hero-inner {
+  align-items: start;
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+.services-hero-copy { max-width: min(65%, 49rem); }
+.services-hero-copy h1 { overflow-wrap: anywhere; }
+.services-hero .interior-lead { max-width: 46ch; }
+.services-hero .breadcrumb a { font-size: inherit; }
+.services-hero .breadcrumb { margin-bottom: 1rem; }
+.services-hero .interior-actions .button { min-height: 3.25rem; }
+.recruitment-help { display: grid; gap: .5rem; font-size: clamp(1.1rem, 2vw, 1.7rem); }
+.recruitment-help a { padding-block: .45rem; text-decoration: underline; text-underline-offset: .22em; }
+
+@media (width < 60rem) {
+  .services-hero-copy { max-width: 92%; }
+  .services-hero::before {
+    background: linear-gradient(90deg, rgb(3 19 23 / 91%), rgb(3 19 23 / 68%) 62%, rgb(3 19 23 / 28%));
+  }
+  .services-hero .interior-lead { max-width: 37ch; }
+}
+@media (width < 42rem) {
+  .services-hero-copy { max-width: 100%; }
+  .services-hero-inner { padding-block: 1.25rem 2.25rem; }
+  .services-hero .breadcrumb { gap: .38rem; font-size: .875rem; }
+  .services-hero-copy h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
+  .services-hero .interior-actions { gap: .65rem; }
+  .services-hero .interior-actions .button { width: 100%; }
+}
+
+/* Company figures */
+.numbers {
+  background: var(--color-deep-teal);
+  color: white;
+  text-align: center;
+  padding-block: clamp(3rem, 5.4vw, 6rem);
+}
+.numbers h2 {
+  font-size: clamp(1.75rem, 2.85vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.numbers h2::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  background: var(--color-accent);
+  margin: 0 auto 1rem;
+}
+.numbers ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(2rem, 3.8vw, 4.25rem);
+}
+.numbers li {
+  font-size: clamp(1rem, 1.35vw, 1.4rem);
+  letter-spacing: -.02em;
+  font-weight: 500;
+}
+.numbers li + li { border-left: 1px solid rgb(255 255 255 / 28%); }
+.numbers strong {
+  display: block;
+  font-size: clamp(3rem, 5.7vw, 6.5rem);
+  font-weight: 750;
+  line-height: 1.06;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: .65rem;
+}
+.numbers strong span { display: inline-block; text-align: right; }
+@media (width < 46rem) {
+  .numbers ul { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+  .numbers li:nth-child(odd) { border-left: 0; }
+  .numbers li { font-size: clamp(.875rem, 3.6vw, 1.125rem); }
+  .numbers strong { font-size: clamp(2.5rem, 11.5vw, 4.25rem); }
+}
+
+/* Hiring scenarios and model selection */
+.model-explorer, .model-alternatives {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 52fr);
+  gap: clamp(2rem, 6vw, 7rem);
+}
+.model-choices, .model-alternatives { margin-top: clamp(1.75rem, 3.5vw, 4rem); }
+.model-choices { border-bottom: var(--i-rule); }
+.model-choices button {
+  display: grid;
+  grid-template-columns: 2.1em 1fr;
+  align-items: baseline;
+  width: 100%;
+  border-top: var(--i-rule);
+  text-align: left;
+  padding: 1.05em 0;
+  font-size: clamp(1.25rem, 1.8vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.24;
+}
+.model-choices span { font-size: .66em; letter-spacing: 0; }
+.model-choices [aria-pressed="true"] { border-color: var(--color-accent); box-shadow: inset 0 1px var(--color-accent); }
+.model-choices [aria-pressed="true"], .model-choices button:hover,
+.model-alternatives a:hover strong, .model-alternatives span { color: var(--color-accent); }
+.model-images { position: relative; aspect-ratio: 1.95; background: var(--color-deep-teal); isolation: isolate; }
+.model-images img { object-fit: cover; opacity: 0; transition: opacity 380ms ease; }
+.model-images [data-active="true"] { opacity: 1; z-index: 1; }
+#model-answer { padding-top: 1.25rem; }
+#model-answer h3, .model-alternatives strong {
+  display: block;
+  font-size: clamp(1.6rem, 2.3vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  font-weight: 800;
+  margin-bottom: .75rem;
+}
+#model-answer p, .model-alternatives a { font-size: clamp(1rem, 1.24vw, 1.2rem); line-height: 1.55; }
+#model-answer p + p { margin-top: .55rem; }
+#model-answer b { margin-right: .5em; }
+#model-answer a { margin-top: .65rem; }
+.model-alternatives a { border-top: var(--i-rule); padding-top: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  #model-answer > div { animation: dissolve 240ms ease-out; }
+}
+@media (width < 48rem) {
+  .model-explorer, .model-alternatives { grid-template-columns: 100%; gap: 1.5rem; }
+  .model-choices button { padding-block: .85em; font-size: 1.15rem; }
+}
+
+/* Local actions and single-ring field focus */
+.resume-dialog {
+  width: min(calc(100% - 1.5rem), 44rem);
+  border: none;
+  border-top: 4px solid var(--color-accent);
+  letter-spacing: -.015em;
+}
+.resume-dialog-panel { padding: clamp(1.2rem, 3vw, 2rem); }
+.resume-dialog-header h3 { font-size: 2rem; }
+.resume-dialog-panel a, .file-info button, .file-area strong {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-weight: 750;
+}
+.resume-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.resume-form .wide { grid-column: 1 / -1; }
+.resume-form label { display: grid; gap: .35rem; align-content: start; font-weight: 650; font-size: 1rem; }
+.resume-form input:not([type="file"],[type="checkbox"]), .resume-form select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: .55rem .75rem;
+  border: 1px solid var(--color-field-border);
+  border-radius: 0;
+  background: white;
+}
+.resume-form .file-area {
+  display: block;
+  background: var(--color-warm-paper);
+  text-align: center;
+  padding: 1rem;
+  border: 1px dashed var(--color-field-border);
+  cursor: pointer;
+  font-weight: 500;
+}
+.file-info { display: flex; align-items: center; gap: 1rem; justify-content: space-between; overflow-wrap: anywhere; }
+.file-info button { min-height: 44px; }
+.resume-form .consent { grid-template-columns: auto 1fr; gap: .75rem; font-weight: 500; }
+.resume-form [type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--color-accent); }
+.resume-form .button { font-size: 1rem; color: white; }
+.inquiry-form .field :is(input,textarea):focus,
+.resume-form :is(input:not([type="file"]), select):focus,
+.resume-form .file-area:focus-within {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0;
+  box-shadow: none;
+}
+@media (width < 36rem) {
+  .resume-form { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (width >= 42rem) {
+  /* Shift centered portraits away from the headline without cropping the person out. */
+  .services-hero-media:has(img:is([src$="/employers.webp"], [src$="/executive-staffing.webp"], [src$="/engineering.webp"], [src$="/pharma-scientific.webp"])) {
+    left: 41%;
+    mask-image: linear-gradient(to right, transparent, black 35%);
+  }
+  .services-hero-media:has(img:is([src$="/finance.webp"], [src$="/federal-state.webp"])) {
+    left: 24%;
+    mask-image: linear-gradient(to right, transparent, black 35%);
+  }
+}
+@media (42rem <= width < 60rem) {
+  .services-hero-copy h1 { max-width: 17ch; }
+  .services-hero .interior-lead { max-width: 34ch; }
+}
+@media (width < 42rem) {
+  .services-hero-media { bottom: auto; height: clamp(19rem, 87vw, 23rem); }
+  .services-hero .breadcrumb { text-shadow: 0 1px 4px #071919, 0 0 9px #071919; margin-bottom: clamp(6.5rem, 30vw, 8.5rem); }
+  .services-hero::before {
+    background: linear-gradient(180deg, rgb(3 19 23 / 74%), rgb(3 19 23 / 48%) 14%, rgb(3 19 23 / 8%) 26%, rgb(3 19 23 / 78%) 56%, var(--color-deep-teal) 100%);
+    height: clamp(19rem, 87vw, 23rem);
+  }
+  .resume-dialog-header h3 { font-size: 1.6rem; }
+}
+
+/* ==========================================================================
+   Milestone 5.8 — Scoped spacing and hierarchy refinements for all 12
+   industry and service detail pages only (.detail-page).
+   Font sizes, colors, imagery, transitions and unrelated pages stay intact.
+   ========================================================================== */
+
+.detail-page .services-hero-inner {
+  min-height: clamp(20rem, 29vw, 30rem);
+  padding-block: 48px;
+}
+.detail-page .services-hero .interior-lead {
+  margin-top: 16px;
+}
+.detail-page .services-hero .interior-actions {
+  margin-top: 24px;
+}
+
+.detail-page :is(.interior-section, .interior-discovery, .interior-faq, .dual-cta-band, .service-bottom-cta) {
+  padding-block: 52px;
+}
+
+.detail-page .interior-discovery,
+.detail-page .interior-faq {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  column-gap: 56px;
+}
+.detail-page .interior-discovery-head,
+.detail-page .interior-faq-intro {
+  padding-right: 0;
+}
+.detail-page .interior-discovery-body {
+  gap: 14px;
+  max-width: 60ch;
+}
+.detail-page .interior-discovery-body p {
+  color: #222626;
+}
+
+.detail-page .service-fit-grid {
+  column-gap: 56px;
+}
+.detail-page .service-fit-title {
+  margin-bottom: 16px;
+  max-width: 14ch;
+}
+.detail-page .industry-note {
+  color: #2f3535;
+  max-width: 36ch;
+}
+.detail-page .editorial-checklist li {
+  padding-block: 14px;
+  color: #222626;
+}
+.detail-page .editorial-checklist li::before {
+  top: 1.48em;
+}
+
+.detail-page .illustrative-scenario {
+  padding: 28px 32px;
+}
+.detail-page .illustrative-scenario .illustrative-label {
+  margin-bottom: 10px;
+}
+.detail-page .illustrative-scenario h3 {
+  margin-bottom: 12px;
+}
+.detail-page .illustrative-scenario p {
+  color: #222626;
+}
+
+.detail-page .interior-section-head,
+.detail-page .industry-models-head,
+.detail-page .other-industries-head {
+  margin-bottom: 28px;
+}
+.detail-page .interior-section-head {
+  gap: 16px;
+}
+.detail-page .industry-models-head .interior-lead {
+  margin-top: 16px;
+  max-width: 48ch;
+}
+.detail-page .industry-models-grid {
+  gap: 28px 40px;
+}
+.detail-page .industry-model-item {
+  padding-top: 20px;
+  gap: 10px;
+}
+
+.detail-page .interior-steps {
+  column-gap: 40px;
+  row-gap: 24px;
+}
+.detail-page .interior-step {
+  padding-top: 20px;
+  gap: 12px;
+}
+.detail-page .interior-step h3 {
+  margin-bottom: 8px;
+}
+
+.detail-page .service-prepare-grid {
+  column-gap: 56px;
+}
+.detail-page .service-prepare-intro .interior-lead {
+  margin-top: 16px;
+}
+.detail-page .prepare-list li {
+  padding-block: 15px;
+}
+
+.detail-page .faq-list summary {
+  padding-block: 16px;
+  min-height: 52px;
+}
+.detail-page .faq-answer {
+  padding: 0 1.25rem 16px 0;
+}
+
+.detail-page .model-alternatives {
+  margin-top: 28px;
+  column-gap: 56px;
+}
+.detail-page .model-alternatives a {
+  padding-top: 20px;
+}
+
+.detail-page .sector-index {
+  column-gap: 44px;
+}
+.detail-page .sector-index a {
+  min-height: 52px;
+  padding-block: 12px;
+}
+
+.detail-page .dual-cta-band p,
+.detail-page .service-bottom-cta p {
+  margin-top: 12px;
+}
+
+@media (48rem <= width < 64rem) {
+  .detail-page .services-hero-inner {
+    min-height: 0;
+    padding-block: 40px;
+  }
+  .detail-page :is(.interior-section, .interior-discovery, .interior-faq, .dual-cta-band, .service-bottom-cta) {
+    padding-block: 44px;
+  }
+  .detail-page .service-fit-grid,
+  .detail-page .interior-discovery,
+  .detail-page .interior-faq,
+  .detail-page .service-prepare-grid {
+    column-gap: 40px;
+    row-gap: 24px;
+  }
+}
+
+@media (width < 48rem) {
+  .detail-page .services-hero-inner {
+    min-height: 0;
+    padding-block: 24px 36px;
+  }
+  .detail-page :is(.interior-section, .interior-discovery, .interior-faq, .dual-cta-band, .service-bottom-cta) {
+    padding-block: 36px;
+  }
+  .detail-page .interior-discovery,
+  .detail-page .interior-faq {
+    grid-template-columns: 100%;
+    row-gap: 18px;
+  }
+  .detail-page .service-fit-grid,
+  .detail-page .service-prepare-grid {
+    grid-template-columns: 100%;
+    row-gap: 20px;
+  }
+  .detail-page .service-fit-title {
+    margin-bottom: 12px;
+    max-width: none;
+  }
+  .detail-page .interior-section-head,
+  .detail-page .industry-models-head,
+  .detail-page .other-industries-head {
+    margin-bottom: 22px;
+  }
+  .detail-page .editorial-checklist li,
+  .detail-page .prepare-list li {
+    padding-block: 14px;
+  }
+  .detail-page .illustrative-scenario {
+    padding: 22px 20px;
+  }
+}

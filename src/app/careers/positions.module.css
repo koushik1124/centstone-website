@@ -1,0 +1,115 @@
+.positions {
+  padding-top: clamp(2.5rem, 5vw, 6rem);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  letter-spacing: -.02em;
+  color: var(--color-deep-teal);
+}
+.positions h2 {
+  color: var(--color-ink);
+  font-size: clamp(2.1rem, 4vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.date { margin-block: 1.25rem .25rem; font-weight: 700; }
+.date + p { color: #47595b; }
+.filters {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr auto;
+  align-items: end;
+  gap: 1.25rem;
+  margin-block: clamp(1.75rem, 3vw, 3.5rem);
+}
+.filters label {
+  display: grid;
+  min-width: 0;
+  gap: .55rem;
+  font-weight: 700;
+}
+.filters input, .filters select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-field-border);
+  border-radius: 0;
+  background-color: white;
+  color: var(--color-ink);
+  padding-inline: .85rem;
+  height: 3.25rem;
+  font-weight: 500;
+}
+.filters input::placeholder { color: #536163; }
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  width: fit-content;
+  min-height: 44px;
+  font-weight: 750;
+  color: var(--color-accent);
+}
+.filters .link { min-height: 3.25rem; }
+.link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; color: var(--color-accent-hover); }
+.link[aria-expanded="true"] > :last-child { transform: rotate(90deg); }
+.count { font-weight: 700; margin-bottom: 1rem; scroll-margin-top: 2rem; }
+.list, .empty { border-top: 1px solid var(--color-deep-teal); }
+.list li { border-bottom: 1px solid var(--color-divider); }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(1.4rem, 2vw, 2.5rem);
+}
+.row .link { flex: none; }
+.row h3 {
+  color: var(--color-ink);
+  font-size: clamp(1.3rem, 2vw, 2.25rem);
+  letter-spacing: -.035em;
+  font-weight: 750;
+  line-height: 1.23;
+  text-wrap: pretty;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45em 1.2em;
+  margin-top: .65em;
+  font-weight: 550;
+}
+.meta span { display: inline-flex; align-items: center; gap: .35em; }
+.meta svg { color: var(--color-accent); }
+.meta span + span { border-left: 1px solid var(--color-divider); padding-left: 1.2em; }
+.details { display: grid; grid-template-rows: 1fr; }
+.details[inert] { grid-template-rows: 0fr; opacity: 0; }
+.details > div { overflow: hidden; min-height: 0; margin-inline: -6px; padding-inline: 6px; }
+.details p { max-width: 66ch; margin-bottom: .65em; }
+.details button { margin-block: .65rem 2rem; color: var(--color-paper); }
+.details svg { width: 1.1em; }
+.empty { padding-block: 2rem; }
+.pages { display: flex; justify-content: center; gap: clamp(.25rem, 1vw, 1rem); margin-top: 2rem; }
+.pages button { min-width: 44px; min-height: 44px; font-weight: 700; }
+.pages button:disabled { cursor: default; color: #677375; }
+.pages button:enabled:hover { text-decoration: underline; text-underline-offset: .25em; }
+.pages button[aria-current] { color: white; background: var(--color-deep-teal); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .details { transition: grid-template-rows 240ms var(--ease), opacity 180ms ease; }
+  .link > :last-child { transition: transform 200ms var(--ease); }
+  .link[aria-expanded="false"]:hover > :last-child { transform: translateX(.2em); }
+}
+@media (width < 65rem) {
+  .filters { grid-template-columns: 1fr 1fr; }
+}
+@media (width < 42rem) {
+  /* Reserve the extra line of Careers copy without moving the mobile photo or heading. */
+  :global(.services-hero):has(+ .positions) :global(.services-hero-inner) { padding-bottom: 1.25rem; }
+  :global(.services-hero):has(+ .positions) :global(.interior-actions) { margin-top: .9275rem; }
+  .filters { grid-template-columns: 1fr; gap: .9rem; margin-bottom: 1rem; }
+  .filters .link { min-height: 44px; }
+  .row { flex-direction: column; align-items: start; gap: .5rem; padding-block: 1.35rem .85rem; }
+  .meta { gap: .4rem .7rem; }
+  .meta span + span { padding-left: .7rem; }
+  .date { text-wrap: balance; }
+  .pages { flex-wrap: wrap; }
+}
