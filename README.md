@@ -1,126 +1,133 @@
 # Centstone Services
 
-**[Live website](https://centstone-website.vercel.app/)**
+[Live website](https://centstone-website.vercel.app/) · [Compare hiring models](https://centstone-website.vercel.app/services#hiring-selector) · [Browse openings](https://centstone-website.vercel.app/careers#open-positions) · [Run locally](#run-locally)
 
-A staffing website for employers deciding how to hire and candidates looking for work. The site brings service comparisons, nine industry guides, job search and recruiter contact into 22 public pages, with a custom 404 page for missing routes.
+A responsive redesign of Centstone’s staffing website. Employers can describe a vacancy or compare hiring options. Job seekers can filter openings and share a resume for a specific role, all within the same site.
 
-![Centstone homepage with Hire Talent and Find Jobs actions beside a healthcare professional](docs/screenshots/homepage.webp)
+![Centstone homepage with Hire Talent and Find Jobs beside a healthcare professional](docs/screenshots/homepage.webp)
+
+## What changed and why
+
+I reviewed the original site as an employer with a vacancy and as a job seeker looking for an opening. The separate audience links made it easy to get started. The friction came when I tried to send information or decide which service fit my needs.
+
+| What I encountered | Design decision |
+| --- | --- |
+| **Share your Requirements** took me to employer information. I couldn’t find a form at the destination. | **Hire Talent** jumps directly to a three-field inquiry. Employers who already know what they need can skip the comparison. |
+| **Upload Your Resume** led to a general job seeker page. The separate upload form was on Careers. | **Submit Resume** opens a file upload dialog. Starting from a listing also carries the role and location into the form. |
+| The hiring descriptions emphasized flexibility, but I had to read several paragraphs to compare options. | Each model uses the same layout for duration and a concrete example. A three-question selector helps visitors who are still deciding. |
+
+## Try both journeys
+
+You can explore both paths without sending anything. **Please use sample details and a sample resume when testing.** Configured forms can send real email.
+
+### Employers
+
+1. Choose [Hire Talent](https://centstone-website.vercel.app/#inquiry) on the homepage to go straight to the email, role and hiring needs fields.
+2. To compare options first, open the [hiring model selector](https://centstone-website.vercel.app/services#hiring-selector). Try **Temporary project** and answer the remaining questions. No contact details are required for a recommendation.
+3. Choose **Share requirements** to carry the recommendation into the inquiry. You can remove it before sending.
+
+![Hiring model selector with Temporary project selected](docs/screenshots/hiring-model.webp)
+
+### Job seekers
+
+1. Choose **Find Jobs**, then [Explore Open Positions](https://centstone-website.vercel.app/careers#open-positions). Select **Bethel, AK** to see three matches in the featured listings.
+2. Open **View details** and choose **Share your resume**. The industry and preferred role are editable, and the role includes the location.
+3. For a general introduction, use **Submit Resume** without choosing a listing.
+
+![Three permanent positions in Bethel, Alaska, with the location filter applied](docs/screenshots/careers.webp)
+
+The [Careers data](src/content/careers.json) contains **24 healthcare listings selected on December 28, 2026**, with eight results per page. Search matches words in job titles. You can combine it with city or state and employment type filters. Changing a filter resets the page. Moving between pages keeps the filters and moves focus to the result count.
+
+The listings are maintained manually and have no live CEIPAL connection. The homepage figures come from Centstone and are independent of this selection. Sharing a resume expresses interest. Candidates should confirm availability and formal application steps with a recruiter.
+
+## Design and accessibility
+
+- **Stable navigation.** The homepage actions stay in place as the hero photography changes. Switching audiences in **Why Centstone** preserves scroll position and keyboard focus.
+- **Industry-specific guidance.** Nine industry guides share a layout for roles, hiring considerations and FAQs. On the [Healthcare page](https://centstone-website.vercel.app/industries/healthcare), employers can see how specialty experience, credentials and shift availability affect recruitment.
+- **Mobile and keyboard use.** Filters stack on narrow screens. The industry explorer supports touch, pointer and keyboard input. Forms use labeled fields, visible focus and announced errors. Closing the resume dialog returns focus to its trigger.
+- **Submission feedback.** Closing the dialog during a request preserves its status across internal navigation. Reopening it shows the pending request or its outcome. Reloading the page starts a fresh session.
+
+<details>
+<summary>View the audience switch, Healthcare guide and mobile homepage</summary>
+
+![Why Centstone showing job seeker benefits and the control to return to employers](docs/screenshots/why-centstone.webp)
+
+![Healthcare staffing guidance beside a clinical team discussion](docs/screenshots/healthcare.webp)
+
+![Mobile homepage with compact navigation and both audience actions](docs/screenshots/mobile.webp)
+
+</details>
+
+Reduced-motion preferences disable automatic hero rotation and page transitions. The rotating hero has no manual pause control. Full accessibility conformance has not been established.
 
 ## Run locally
 
-Use **Node.js 24** and npm. Verification used Node.js 24.21.0 and npm 12.2.3. The tests import TypeScript directly.
-
-Run from the repository root.
+Use **Node.js 24** and npm. The unit tests import TypeScript directly. From the repository root, run
 
 ```sh
 npm ci
 npm run dev -- --port 3010
 ```
 
-Open [localhost:3010](http://localhost:3010/). On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
+Open [localhost:3010](http://localhost:3010/). On Windows, use `npm.cmd` if PowerShell blocks the npm script.
 
-**You can explore the site and run the tests without credentials.** The forms need server-side configuration to send email. No database, Docker setup or external job feed is required.
+**No credentials are required to browse the site or run tests.** Email delivery is optional. Without configuration, the forms display an unavailable message and retain the entered values. The project requires no database, Docker setup or external job feed.
 
-Stop the development server before starting a production preview.
+For a production preview, stop the development server and run
 
 ```sh
 npm run build
 npm run start -- --port 3010
 ```
 
-## What changed and why
+## Configure email delivery
 
-Two tasks on the original site required visitors to find another path after choosing an action. The third change is a design choice.
+Copy [.env.example](.env.example) to `.env.local` at the repository root if the file does not already exist. Set the server-side values below and restart Next.js. Keep credentials out of Git and avoid the `NEXT_PUBLIC_` prefix for secrets.
 
-- **Resume submission.** Upload Your Resume led to an informational Job Seekers page. A separate resume form was available on Careers. The new Submit Resume action opens the same local dialog wherever it appears.
-- **Employer inquiries.** Share Your Requirements led to the Employers page without a visible requirements form. Employers can now describe a role and their hiring needs directly on the site.
-- **Content and visual differentiation.** Repeated image-and-text layouts made some pages feel similar. We chose distinct industry photography, role examples and hiring guidance to make each page easier to recognize and compare. This was an editorial judgment.
-
-## Two ways to explore the site
-
-### Employers
-
-Choose **Hire Talent** to go directly to the employer inquiry section on the homepage (`/#inquiry`). To compare hiring models, open **Services**. At `/services#hiring-selector`, three questions about duration, hiring goals and evaluation lead to a recommendation without collecting personal details. **Share requirements** carries a suggested model into the inquiry so employers can focus on the role.
-
-![The hiring model selector with Temporary project selected for the first question](docs/screenshots/hiring-model.webp)
-
-### Job seekers
-
-**Find Jobs** opens `/careers`. Choose **Explore Open Positions** to search for words in job titles and filter by city or state and employment type. Filters reset the list to page one. Pagination retains the filters and moves focus to the updated result count.
-
-Select **Bethel, AK** to see three matches. **View details → Share your resume** opens an editable form with the industry and preferred role filled in, including the location. **Submit Resume** also works without a listing.
-
-![Three permanent positions in Bethel, Alaska, with the location filter applied](docs/screenshots/careers.webp)
-
-[The local snapshot](src/content/careers.json) contains 24 selected healthcare listings dated December 28, 2026, with eight results per page. There is no live CEIPAL connection, scraping or automatic refresh. IDs are local. To update the selection, replace the approved records and snapshot date together, then review the [search tests](tests/unit/job-search.test.mjs). The homepage figures are company-published figures, independent of this list.
-
-Sharing a resume expresses interest. It does not submit a formal application or reserve a vacancy. Candidates should confirm availability and application steps with a recruiter.
-
-## Design and accessibility
-
-The homepage keeps **Hire Talent** and **Find Jobs** stationary as the photography changes. **Why Centstone** switches between employer and candidate benefits in the same space, preserving the reader’s scroll position and keyboard focus.
-
-![Why Centstone showing job seeker benefits and the control to return to the employer view](docs/screenshots/why-centstone.webp)
-
-A shared industry layout makes roles and hiring considerations easy to compare. Sector-specific photography, copy and FAQs help visitors assess fit. The industry explorer works with pointer, keyboard and touch input.
-
-![Healthcare industry page with staffing guidance and a clinical team discussion](docs/screenshots/healthcare.webp)
-
-Mobile layouts stack filters, collapse navigation and use a dedicated hero crop. A skip link, visible focus, labeled fields, announced errors and dialog focus return support keyboard navigation.
-
-![Mobile homepage showing the compact header and both audience actions](docs/screenshots/mobile.webp)
-
-Reduced-motion preferences suppress hero rotation and page transitions. The rotating hero has no manual pause control. The checks below do not establish full accessibility compliance.
-
-## Technology and structure
-
-| Area | Implementation |
+| Variable | Purpose |
 | --- | --- |
-| Rendering | Next.js 16.5.3 App Router, React 19.3.1 and strict TypeScript 5.9.3 |
-| Presentation | Tailwind CSS 4.3.5, custom CSS, CSS Modules and locally bundled Manrope Variable |
-| Interaction | React state, CSS transitions and the Web Animations API for page transitions |
-| Server | Next.js Route Handlers on Node.js and the Resend SDK |
-| Attachments | PDF checks and DOCX archive and XML validation with yauzl and saxes |
-| Verification | TypeScript, ESLint and the Node.js test runner |
+| `RESEND_API_KEY` | Resend API key for both forms |
+| `INQUIRY_FROM` | Resend-authorized sender for both forms |
+| `INQUIRY_TO` | Recipient for employer inquiries |
+| `RESUME_TO` | Recipient authorized to receive candidate details and attachments. There is no fallback to `INQUIRY_TO`. |
+| `ALLOWED_ORIGIN` | Optional comma-separated origins, including scheme and port. Leave blank for same-origin checks. |
+
+For local testing with both hostnames, use the following setting.
+
+```dotenv
+ALLOWED_ORIGIN=http://localhost:3010,http://127.0.0.1:3010
+```
+
+For a hosted build, configure the deployed origins in the hosting environment. If a request returns HTTP 403, compare the browser’s `Origin` header with the configured scheme, hostname and port.
+
+### Form endpoints
+
+| Endpoint | Request | Delivery |
+| --- | --- | --- |
+| [POST /api/inquiries](src/app/api/inquiries/route.ts) | JSON containing work email, role, hiring needs and an optional hiring model | Email to the inquiry recipient |
+| [POST /api/resumes](src/app/api/resumes/route.ts) | Multipart form data with candidate details, consent and one PDF or DOCX up to 4 MB | Email with a validated attachment to the resume recipient |
+
+Both endpoints validate input, check origins, reject honeypot submissions and use idempotency keys for retries. HTTP 429 indicates a rate limit, 502 a provider failure and 503 unavailable delivery configuration. A successful response confirms Resend accepted the message. The site does not track inbox delivery.
+
+## Technology and project structure
+
+The project uses Next.js 16 App Router, React 19 and strict TypeScript. Tailwind CSS 4, CSS Modules and locally bundled Manrope Variable handle presentation. Page transitions use the Web Animations API. Next.js Route Handlers run on Node.js with Resend for email and `yauzl` and `saxes` for DOCX inspection.
 
 | Path | Responsibility |
 | --- | --- |
-| [src/app](src/app) | Routes, layouts, page styles, dynamic service and industry templates, and the custom 404 |
-| [src/app/api](src/app/api) | Employer inquiry and resume POST endpoints |
-| [src/components](src/components) | Shared navigation, hero, audience controls, forms and hiring tools |
-| [src/content](src/content) | Industry and service copy, office details, navigation, homepage data and job snapshot |
-| [src/lib](src/lib) | Search, hiring recommendations, validation, attachment checks and email delivery |
+| [src/app](src/app) | 22 public pages, shared layouts, service and industry templates, and the custom 404 |
+| [src/app/api](src/app/api) | Employer inquiry and resume endpoints |
+| [src/components](src/components) | Navigation, audience controls, forms and hiring tools |
+| [src/content](src/content) | Site copy, navigation, office details and job listings |
+| [src/lib](src/lib) | Search, recommendations, validation, file checks and email delivery |
 | [public/centstone](public/centstone) | Brand assets, client images and photography |
-| [tests/unit](tests/unit) | Hiring, search and API tests with mocked email delivery |
+| [tests/unit](tests/unit) | Hiring, search and API tests with mocked delivery |
 
-## Environment and external services
-
-For email delivery, copy [.env.example](.env.example) to `.env.local` at the project root unless it already exists. Set these server-side values and restart Next.js. Never commit credentials or use a `NEXT_PUBLIC_` prefix for secrets.
-
-| Variable | Required for | Value |
-| --- | --- | --- |
-| `RESEND_API_KEY` | Both forms | Server-side Resend API key |
-| `INQUIRY_FROM` | Both forms | Sender authorized in Resend, either a mailbox or a display name with a mailbox in angle brackets |
-| `INQUIRY_TO` | Employer inquiries | One recipient mailbox for hiring requests |
-| `RESUME_TO` | Resume submissions | One recipient mailbox authorized to receive candidate details and attachments. There is no fallback to `INQUIRY_TO`. |
-| `ALLOWED_ORIGIN` | Optional | Comma-separated HTTP or HTTPS origins. Leave blank for same-origin checks. Include the scheme and port when specifying a local origin. |
-
-For example, `http://localhost:3010,http://127.0.0.1:3010` permits both local origins. A different port is a different origin. If a browser submission returns HTTP 403, compare its Origin header with the effective server configuration.
-
-### Resend delivery
-
-- [POST /api/inquiries](src/app/api/inquiries/route.ts) accepts JSON with a work email, role, hiring needs and an optional hiring model.
-- [POST /api/resumes](src/app/api/resumes/route.ts) accepts multipart form data with candidate details, consent and one PDF or DOCX up to 4 MB. The server validates the attachment before emailing it.
-
-Both handlers validate input, check browser origins, reject honeypot submissions, rate-limit requests and use idempotency keys for retries. A valid request with missing delivery configuration returns HTTP 503. A provider failure returns HTTP 502. A successful response means Resend accepted the message. Inbox delivery is not tracked.
-
-**Testing with credentials can send real email.** Use controlled test inboxes and synthetic data. The unit tests mock delivery and do not need a Resend key.
-
-Privacy Policy, Terms and Conditions and Unsubscribe are internal pages. The policy and terms are demonstration drafts pending owner approval. On the Unsubscribe page, **Draft unsubscribe email** opens a prefilled message for visitors to review and send manually. It does not change a mailing list automatically. Google Maps links open an external service. Email and telephone links use the visitor’s device.
+To refresh the listings, update the records and snapshot date in [careers.json](src/content/careers.json) together. Review the [search tests](tests/unit/job-search.test.mjs) and the Bethel example above when the data changes.
 
 ## Verification
 
-Run the checks sequentially from the repository root.
+Run these checks sequentially from the repository root.
 
 ```sh
 npm run typecheck
@@ -129,15 +136,16 @@ npm run test:unit
 npm run build
 ```
 
-Type checking, linting and the production build passed. **42 unit tests passed** across hiring recommendations, job filtering and pagination, inquiry handling and resume processing.
+The submission passed type checking, linting, **42 unit tests** and the production build. Unit tests mock email delivery.
 
-Local Chrome checks with Playwright covered all 22 public pages and the custom 404 on desktop, tablet and mobile. They included footer navigation, keyboard use, reduced motion, browser history and form checks with mocked responses. Playwright is not installed by `npm ci`.
+Separate Chrome checks covered the original 19 redesigned pages and the custom 404 at nine viewport sizes from 360 × 800 to 1920 × 1080. After the three footer pages were added, all 22 pages and the custom 404 were checked at desktop, tablet and mobile sizes. Interaction checks included keyboard navigation, reduced motion, browser history, editable resume defaults and retries. Playwright was used separately and is outside the default npm installation.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for asset attribution and bundled font licensing.
 
-## Operational limits
+## Deployment considerations
 
-- Both forms require a Node.js server. A static-only export cannot deliver submissions.
-- Rate limits are per process and per endpoint, with five requests per IP in ten minutes. Restarts reset counters, and instances do not share them. Review proxy headers and shared rate limiting before public use.
-- The application has no candidate database. Resend and the recipient mailbox handle submitted data. Confirm recipient access and retention practices before accepting real resumes.
-- [Root metadata](src/app/layout.tsx) currently requests `noindex, nofollow`. Review that setting before a public launch.
+- Both forms need a Node.js runtime. A static export cannot deliver submissions.
+- Each endpoint allows five requests per IP in ten minutes per process. Restarts reset counters. Review proxy headers and shared rate limiting before scaling to multiple instances.
+- Resend and the recipient inbox handle submitted data. The site has no candidate database. File format checks do not scan for malware. Review access, retention and attachment handling before accepting real resumes.
+- The internal [Privacy Policy](https://centstone-website.vercel.app/privacy-policy) and [Terms and Conditions](https://centstone-website.vercel.app/terms-and-conditions) describe this demonstration and await company approval. [Unsubscribe](https://centstone-website.vercel.app/unsubscribe) opens an internal page. Choose **Draft unsubscribe email** to open a prefilled request in your email app, then review and send it. The site does not automatically remove anyone from a mailing list.
+- [Root metadata](src/app/layout.tsx) requests `noindex, nofollow`. Review this setting before a public launch.
