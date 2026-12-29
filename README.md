@@ -46,7 +46,7 @@ Choose **Hire Talent** to go directly to the employer inquiry section on the hom
 
 ### Job seekers
 
-**Find Jobs** opens `/careers`. Choose **Explore Open Positions** to search by title or keyword and combine city or state with employment type. Filters reset the list to page one. Pagination retains the filters and moves focus to the updated result count.
+**Find Jobs** opens `/careers`. Choose **Explore Open Positions** to search for words in job titles and filter by city or state and employment type. Filters reset the list to page one. Pagination retains the filters and moves focus to the updated result count.
 
 Select **Bethel, AK** to see three matches. **View details → Share your resume** opens an editable form with the industry and preferred role filled in, including the location. **Submit Resume** also works without a listing.
 
@@ -116,7 +116,7 @@ Both handlers validate input, check browser origins, reject honeypot submissions
 
 **Testing with credentials can send real email.** Use controlled test inboxes and synthetic data. The unit tests mock delivery and do not need a Resend key.
 
-Privacy Policy, Terms and Conditions and Unsubscribe are internal pages. The policy and terms are demonstration drafts pending owner approval. Unsubscribe opens a prefilled email for visitors to review and send manually. It does not change a mailing list automatically. Google Maps links open an external service. Email and telephone links use the visitor’s device.
+Privacy Policy, Terms and Conditions and Unsubscribe are internal pages. The policy and terms are demonstration drafts pending owner approval. On the Unsubscribe page, **Draft unsubscribe email** opens a prefilled message for visitors to review and send manually. It does not change a mailing list automatically. Google Maps links open an external service. Email and telephone links use the visitor’s device.
 
 ## Verification
 
