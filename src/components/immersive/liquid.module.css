@@ -1,0 +1,53 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: clip;
+  user-select: none;
+}
+
+.pinned {
+  position: sticky;
+  top: var(--pin-top);
+  z-index: 101;
+  background: var(--color-paper);
+  animation: release 1080ms ease-in forwards;
+}
+
+@keyframes release {
+  0%, 74% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.glass, .surface, .surface::after {
+  position: absolute;
+  inset: 0;
+}
+
+.glass {
+  --radius: -60px;
+  filter: url("#immersive-melt");
+}
+
+.surface {
+  overflow: clip;
+  background: var(--color-paper);
+  mask-image: radial-gradient(circle at var(--origin),
+    transparent calc(var(--radius) - 6px), black var(--radius));
+}
+
+.surface * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.surface::after {
+  content: '';
+  background: radial-gradient(circle at var(--origin),
+    transparent calc(var(--radius) - 5px),
+    rgb(255 255 255 / 48%) var(--radius),
+    rgb(12 26 30 / 16%) calc(var(--radius) + 5px),
+    transparent calc(var(--radius) + 19px),
+    rgb(255 255 255 / 14%) calc(var(--radius) + 26px),
+    transparent calc(var(--radius) + 42px));
+}

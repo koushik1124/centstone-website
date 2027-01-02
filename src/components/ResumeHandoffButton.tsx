@@ -207,6 +207,7 @@ export default function ResumeHandoffButton({
     <button
       type="button"
       className={['button', variant, className].filter(Boolean).join(' ')}
+      data-resume-trigger=""
       aria-haspopup="dialog"
       aria-expanded={activeId === id}
       onClick={event => openDialog(event.currentTarget, id, interest)}

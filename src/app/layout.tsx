@@ -4,11 +4,15 @@ import './globals.css';
 import './sections.css';
 import './interior.css';
 import './refinement.css';
-import './transitions.css';
-import PageTransitions from '@/components/PageTransitions';
+import LouverNavigation from '@/components/immersive/LouverNavigation';
+import { links } from '@/content/navigation';
+import { SERVICE_LINKS, INDUSTRY_LINKS, LEGAL_LINKS } from '@/content/site';
 import { ResumeProvider } from '@/components/ResumeHandoffButton';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+
+const paths = ['/', ...Object.values(links),
+  ...[...SERVICE_LINKS, ...INDUSTRY_LINKS, ...LEGAL_LINKS].map(item => item.href)];
 
 export const metadata: Metadata = {
   title: 'Centstone Services | Staffing for employers and job seekers',
@@ -25,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main" tabIndex={-1}><ResumeProvider>{children}</ResumeProvider></main>
         <Footer />
-        <PageTransitions />
+        <LouverNavigation paths={paths} />
       </body>
     </html>
   );

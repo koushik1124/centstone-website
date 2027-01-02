@@ -1,0 +1,74 @@
+:global(.explorer-stage):has(.reel) {
+  background: transparent;
+}
+:global(.explorer-stage):has(.reel) :global(.explorer-caption) {
+  background: var(--color-warm-paper);
+}
+/* Fade the projected strip outside the perspective and preserve-3d layers. */
+:global(.explorer-photo):has(> .reel) {
+  container-type: inline-size;
+  background: transparent;
+  mask-image: linear-gradient(to right, transparent, black 17%, black 83%, transparent);
+}
+.reel {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  perspective: 105cqw;
+  background: transparent;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.reel::before {
+  content: '';
+  position: absolute;
+  inset: 91% 8% 0;
+  background: radial-gradient(ellipse, rgb(12 20 25 / 18%), transparent 70%);
+  pointer-events: none;
+}
+.reel:active { cursor: grabbing; }
+.rotor {
+  /* Apothem of a regular nine-sided strip: half a frame / tan(20deg). */
+  --radius: calc(33cqw / tan(20deg));
+  position: absolute;
+  inset: 5% 17%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--radius)));
+  pointer-events: none;
+}
+.cell {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: #202225;
+  padding: 3.6cqw .6cqw;
+  box-shadow: inset 0 1px rgb(255 255 255 / 22%);
+}
+.cell::before, .cell::after {
+  content: '';
+  position: absolute;
+  inset-inline: .65cqw;
+  top: 1cqw;
+  height: 1.55cqw;
+  background: linear-gradient(90deg, transparent 18%, #aaa9a2 18% 82%, transparent 82%) 0 0 / 5% 100%;
+}
+.cell::after { top: auto; bottom: 1cqw; }
+.cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cell[aria-hidden="true"] img { opacity: .58; }
+.neighbor {
+  position: absolute;
+  inset: 9% auto 9% 0;
+  width: 17%;
+  cursor: pointer;
+}
+.neighbor:last-child { left: auto; right: 0; }
+.neighbor:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cell img { transition: opacity 300ms ease; }
+}

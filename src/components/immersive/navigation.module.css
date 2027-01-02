@@ -1,0 +1,35 @@
+/* Keep background scroll fixed while the native dialog scrolls independently. */
+:global(html):has(.marker):has(:global(.resume-dialog[open])) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* The menu expands in normal document flow. Don't ease a focus scroll
+   past the collapsed masthead when a link is activated immediately. */
+:global(html):has(.marker):has(:global(header details[open])) { scroll-behavior: auto; }
+
+:global(body):has(.marker) :global(.footer-industries-list) {
+  column-gap: clamp(1.75rem, 2.6vw, 3rem);
+}
+
+:global(body):has(.marker) :global(.footer-industries-list a) {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+:global(body):has(.marker) :global(.all-industries > span) {
+  display: none;
+}
+
+:global(body):has(.marker) :global(.all-industries)::after {
+  content: '';
+  width: .48em;
+  height: .48em;
+  border-right: .1em solid currentColor;
+  border-bottom: .1em solid currentColor;
+  transform: translateY(-.1em) rotate(45deg);
+}
+
+:global(body):has(.marker) :global(.all-industries[aria-expanded="true"])::after {
+  transform: translateY(.1em) rotate(225deg);
+}

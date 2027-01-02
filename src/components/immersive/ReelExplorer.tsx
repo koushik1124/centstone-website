@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { INDUSTRIES } from '@/content/industries';
-import IndustryPhoto, { useIndustrySelection } from '@/components/IndustryPhoto';
+import FilmReel from './FilmReel';
+import { useIndustrySelection } from '@/components/IndustryPhoto';
 
 function Arrow() {
   return (
@@ -46,7 +47,7 @@ export default function IndustriesExplorer() {
       <div className="frame explorer-grid">
         <div className="explorer-stage">
           <div className="explorer-photo" ref={photo}>
-            <IndustryPhoto activeIndex={selected} initialIndex={0} />
+            <FilmReel selected={selected} select={select} />
           </div>
           <div className="explorer-caption" aria-live="polite">
             <p className="explorer-caption-count">

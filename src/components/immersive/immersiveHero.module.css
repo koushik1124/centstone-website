@@ -1,0 +1,252 @@
+.immersiveHero {
+  overflow: hidden;
+  perspective: 1600px;
+  background: var(--color-deep-teal);
+  /* Subtle recessed frame depth so the photographic plane feels set back. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    inset 0 -36px 64px -28px rgb(2 17 22 / 42%);
+}
+
+/* Clipping container strictly prevents any exposed edges during tilt/parallax. */
+.mediaStage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-deep-teal);
+}
+
+/* Moving whole-image photographic plane.
+   Resting overscan scale(1.075) keeps edges comfortably outside the viewport
+   at max tilt (±2.2° Y, ±1.8° X) and max shift (±12px X, ±9px Y). */
+.photoPlane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transform: perspective(1600px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1.075);
+  backface-visibility: hidden;
+}
+
+.photoPlane[data-active="true"] {
+  will-change: transform;
+}
+
+/* Override base .hero picture positioning inside .photoPlane while keeping
+   global .hero picture img object-position rules intact. */
+.immersiveHero .photoPlane picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  transform-origin: center center;
+}
+
+.immersiveHero .photoPlane picture.slideIncoming {
+  z-index: 1;
+}
+
+/* Enhanced cinematic incoming slide transition:
+   smooth crossfade + subtle inward depth glide. */
+.photoPlane picture:global(.incoming) {
+  animation: immersiveSlideIn 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.immersiveHero[data-running="false"] .photoPlane picture {
+  animation-play-state: paused;
+}
+
+@keyframes immersiveSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Extremely subtle directional light sheen responding to cursor movement.
+   Uses a static radial gradient translated via transform so there is zero
+   paint/raster work per frame on low-power GPUs (Intel i3-6006U). */
+.sheen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 170%;
+  margin-top: -85%;
+  margin-left: -70%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle closest-side,
+    rgb(255 255 255 / 7.5%) 0%,
+    rgb(255 255 255 / 2.8%) 38%,
+    transparent 70%
+  );
+  transform: translate3d(0, 0, 0);
+}
+
+.sheen[data-active="true"] {
+  will-change: transform, opacity;
+}
+
+/* Gentle dark edge vignette for grounded optical depth without obscuring faces. */
+.depthShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    115% 110% at 72% 42%,
+    transparent 45%,
+    rgb(2 17 22 / 20%) 100%
+  );
+}
+
+/* Stationary text/CTA plane with subtle visual Z-depth separation.
+   Keeps typography crisp (no fractional 3D scale blur on 1x displays) and
+   ensures headlines, copy and CTAs never move during carousel transitions. */
+.copyLayer {
+  position: relative;
+  z-index: 2;
+}
+
+.copyLayer h1 {
+  text-shadow:
+    0 2px 18px rgb(2 17 22 / 28%),
+    0 1px 2px rgb(2 17 22 / 22%);
+}
+
+.copyLayer p {
+  text-shadow: 0 1px 12px rgb(2 17 22 / 26%);
+}
+
+/* Refined interactive CTA polish — brand colors and links preserved. */
+.ctaPrimary,
+.ctaSecondary {
+  position: relative;
+  box-shadow: 0 4px 14px -4px rgb(2 17 22 / 36%);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ctaPrimary svg,
+.ctaSecondary svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .ctaPrimary:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 26px -10px rgb(2 17 22 / 54%),
+      0 6px 14px -6px rgb(166 0 41 / 38%),
+      inset 0 1px 0 rgb(255 255 255 / 16%);
+  }
+
+  .ctaSecondary:hover {
+    color: var(--color-ink);
+    background: white;
+    border-color: white;
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 26px -10px rgb(2 17 22 / 52%),
+      0 3px 8px -3px rgb(2 17 22 / 24%);
+  }
+
+  .ctaPrimary:hover svg,
+  .ctaSecondary:hover svg {
+    transform: translateX(5px);
+  }
+}
+
+.ctaPrimary:focus-visible svg,
+.ctaSecondary:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.ctaPrimary:active {
+  background: var(--color-accent-pressed);
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 3px 10px -4px rgb(2 17 22 / 46%);
+  transition-duration: 90ms;
+}
+
+.ctaSecondary:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 3px 10px -4px rgb(2 17 22 / 42%);
+  transition-duration: 90ms;
+}
+
+/* Tablet: slightly gentler resting overscan matches reduced tilt/shift limits. */
+@media (width < 64rem) {
+  .photoPlane {
+    transform: perspective(1600px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1.065);
+  }
+}
+
+/* Mobile / portrait: subtle image crossfade only, no pointer tracking or crop loss. */
+@media (max-aspect-ratio: 1/1), (width < 48rem) {
+  .photoPlane {
+    transform: none;
+  }
+
+  .photoPlane picture:global(.incoming) {
+    animation-name: immersiveSlideInMobile;
+  }
+
+  .sheen {
+    display: none;
+  }
+}
+
+@keyframes immersiveSlideInMobile {
+  from {
+    opacity: 0;
+    transform: scale(1.028);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Reduced motion: completely static, neutral framing, no sheen or transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .photoPlane {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .sheen {
+    display: none !important;
+  }
+
+  .photoPlane picture:global(.incoming) {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ctaPrimary,
+  .ctaSecondary,
+  .ctaPrimary svg,
+  .ctaSecondary svg {
+    transition: none !important;
+    transform: none !important;
+  }
+}

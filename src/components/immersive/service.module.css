@@ -1,0 +1,159 @@
+.page[data-service="contract-hiring"] {
+  --scene: url('./production-shift.webp');
+  --focus: 63% 14%;
+}
+
+.page[data-service="contract-to-direct-hiring"] {
+  --scene: url('./developer-release.webp');
+  --focus: 48% 22%;
+}
+
+.page[data-service="direct-hiring"] {
+  --scene: url('./operations-director.webp');
+  --focus: 50% 12%;
+}
+
+.page[data-service] :is(:global(.interior-discovery), :global(.service-fit-grid)) {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+  padding-block: clamp(3rem, 4.8vw, 5.25rem);
+}
+
+.page[data-service] :global(.interior-discovery-head) h2,
+.page[data-service] :global(.service-fit-title) {
+  font-size: clamp(2rem, 3.35vw, 3.65rem);
+  line-height: 1.09;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  max-width: 18ch;
+}
+
+.page :global(.interior-discovery-head) h2::before {
+  content: '';
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  background: var(--color-accent);
+  margin-bottom: .45em;
+}
+
+.page[data-service] :global(.interior-discovery-body) {
+  max-width: 64ch;
+  gap: .85rem;
+}
+
+.page[data-service] :global(.interior-discovery-body) p:first-child {
+  color: var(--color-ink);
+  font-size: clamp(1.1rem, 1.48vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.page[data-service] :global(.service-fit-title) {
+  margin-bottom: clamp(1.5rem, 2.3vw, 2.5rem);
+}
+
+.page :global(.editorial-checklist) {
+  --rule: rgb(11 12 12 / 19%);
+  border-color: var(--rule);
+}
+
+.page[data-service] :global(.editorial-checklist) li {
+  --space-y: clamp(1rem, 1.55vw, 1.65rem);
+  padding: var(--space-y) .5rem var(--space-y) 1.9rem;
+  border-color: var(--rule);
+  line-height: 1.52;
+  font-weight: 500;
+}
+
+.page[data-service] :global(.editorial-checklist) li::before {
+  top: calc(var(--space-y) + .76em - 1px);
+  width: .95rem;
+  transform-origin: left;
+}
+
+.page[data-service] :global(.illustrative-scenario) {
+  --inset: clamp(1.4rem, 2.6vw, 3rem);
+  --view: clamp(13rem, 19vw, 21rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  padding: var(--view) var(--inset) var(--inset);
+  background: #101719;
+  color: white;
+}
+
+/* Keep the photographic crop independent of the caption's line count. */
+.page :global(.illustrative-scenario)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--view) + 8rem);
+  z-index: -1;
+  background: var(--scene) var(--focus) / cover no-repeat;
+  mask-image: linear-gradient(black 0%, black calc(var(--view) - 7rem),
+    rgb(0 0 0 / 32%) var(--view), transparent 100%);
+  transform-origin: center 28%;
+}
+
+.page[data-service] :global(.illustrative-scenario) p {
+  color: #f6f5f1;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.page[data-service] :global(.illustrative-scenario) :global(.illustrative-label) {
+  margin-bottom: .65rem;
+  color: white;
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .105em;
+}
+
+.page :global(.illustrative-label)::before {
+  content: '';
+  display: inline-block;
+  margin-right: .75rem;
+  vertical-align: .25em;
+  height: 3px;
+  width: 1.75rem;
+  background: var(--color-accent);
+}
+
+.page[data-service] :global(.illustrative-scenario) h3 {
+  color: white;
+  font-size: clamp(1.65rem, 2.35vw, 2.75rem);
+  line-height: 1.13;
+  margin-bottom: .75rem;
+  text-wrap: balance;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .page :global(.editorial-checklist) li,
+  .page :global(.editorial-checklist) li::before {
+    transition: transform 320ms var(--ease);
+  }
+
+  .page :global(.editorial-checklist) li:hover { transform: translateX(.32rem); }
+  .page :global(.editorial-checklist) li:hover::before { transform: scaleX(1.4); }
+  .page :global(.illustrative-scenario)::before { transition: transform 850ms var(--ease); }
+  .page :global(.illustrative-scenario):hover::before { transform: scale(1.045); }
+}
+
+@media (max-width: 56rem) {
+  .page[data-service] :is(:global(.interior-discovery), :global(.service-fit-grid)) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-block: 2.5rem;
+  }
+
+  .page[data-service] :global(.interior-discovery-head) h2,
+  .page[data-service] :global(.service-fit-title) { max-width: 25ch; }
+
+  .page[data-service] :global(.illustrative-scenario) {
+    --view: clamp(11rem, 40vw, 20rem);
+  }
+}

@@ -1,0 +1,15 @@
+.industryBand {
+  background: var(--color-warm-paper);
+}
+
+/* The shared frame already supplies both outer gutters. */
+.industryBand :global(.sector-copy) {
+  min-width: 0;
+  padding-inline-end: 0;
+}
+
+@media (width < 56rem) {
+  .industryBand :global(.sector-copy) {
+    padding-inline-start: 0;
+  }
+}

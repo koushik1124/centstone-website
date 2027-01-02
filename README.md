@@ -1,64 +1,19 @@
 # Centstone Services
 
-[Live website](https://centstone-website.vercel.app/) · [Compare hiring models](https://centstone-website.vercel.app/services#hiring-selector) · [Browse openings](https://centstone-website.vercel.app/careers#open-positions) · [Run locally](#run-locally)
+The approved immersive site runs directly at `/` and the 21 other public routes. The existing App Router pages retain their metadata, service and industry data, and forms. The experimental preview routes are retired.
 
-A responsive redesign of Centstone’s staffing website. Employers can describe a vacancy or compare hiring options. Job seekers can filter openings and share a resume for a specific role, all within the same site.
+## Navigation and forms
 
-![Centstone homepage with Hire Talent and Find Jobs beside a healthcare professional](docs/screenshots/homepage.webp)
+- The home page combines a photographic carousel, pointer-responsive perspective, hiring panels and the industry gallery. The Industries page has a film reel. Service details share the same example layout.
+- [Immersive components](src/components/immersive) handle internal page transitions with louvers. Inquiry links use the water reveal and retain the hiring selector's model query. Resume triggers share the native dialog, including role-specific buttons in Careers.
+- The glass transition uses a local viewport texture. If preparation fails or motion is reduced, the dialog works without the effect. Browser history and modified clicks use standard navigation.
+- Test without contacting recipients by running the unit suite or intercepting both API requests in a local browser test. Configured forms send real email. Never submit test data to a live inbox.
 
-## What changed and why
-
-I reviewed the original site as an employer with a vacancy and as a job seeker looking for an opening. The separate audience links made it easy to get started. The friction came when I tried to send information or decide which service fit my needs.
-
-| What I encountered | Design decision |
-| --- | --- |
-| **Share your Requirements** took me to employer information. I couldn’t find a form at the destination. | **Hire Talent** jumps directly to a three-field inquiry. Employers who already know what they need can skip the comparison. |
-| **Upload Your Resume** led to a general job seeker page. The separate upload form was on Careers. | **Submit Resume** opens a file upload dialog. Starting from a listing also carries the role and location into the form. |
-| The hiring descriptions emphasized flexibility, but I had to read several paragraphs to compare options. | Each model uses the same layout for duration and a concrete example. A three-question selector helps visitors who are still deciding. |
-
-## Try both journeys
-
-You can explore both paths without sending anything. **Please use sample details and a sample resume when testing.** Configured forms can send real email.
-
-### Employers
-
-1. Choose [Hire Talent](https://centstone-website.vercel.app/#inquiry) on the homepage to go straight to the email, role and hiring needs fields.
-2. To compare options first, open the [hiring model selector](https://centstone-website.vercel.app/services#hiring-selector). Try **Temporary project** and answer the remaining questions. No contact details are required for a recommendation.
-3. Choose **Share requirements** to carry the recommendation into the inquiry. You can remove it before sending.
-
-![Hiring model selector with Temporary project selected](docs/screenshots/hiring-model.webp)
-
-### Job seekers
-
-1. Choose **Find Jobs**, then [Explore Open Positions](https://centstone-website.vercel.app/careers#open-positions). Select **Bethel, AK** to see three matches in the featured listings.
-2. Open **View details** and choose **Share your resume**. The industry and preferred role are editable, and the role includes the location.
-3. For a general introduction, use **Submit Resume** without choosing a listing.
-
-![Three permanent positions in Bethel, Alaska, with the location filter applied](docs/screenshots/careers.webp)
+## Candidate listings
 
 The [Careers data](src/content/careers.json) contains **24 healthcare listings selected on December 28, 2026**, with eight results per page. Search matches words in job titles. You can combine it with city or state and employment type filters. Changing a filter resets the page. Moving between pages keeps the filters and moves focus to the result count.
 
 The listings are maintained manually and have no live CEIPAL connection. The homepage figures come from Centstone and are independent of this selection. Sharing a resume expresses interest. Candidates should confirm availability and formal application steps with a recruiter.
-
-## Design and accessibility
-
-- **Stable navigation.** The homepage actions stay in place as the hero photography changes. Switching audiences in **Why Centstone** preserves scroll position and keyboard focus.
-- **Industry-specific guidance.** Nine industry guides share a layout for roles, hiring considerations and FAQs. On the [Healthcare page](https://centstone-website.vercel.app/industries/healthcare), employers can see how specialty experience, credentials and shift availability affect recruitment.
-- **Mobile and keyboard use.** Filters stack on narrow screens. The industry explorer supports touch, pointer and keyboard input. Forms use labeled fields, visible focus and announced errors. Closing the resume dialog returns focus to its trigger.
-- **Submission feedback.** Closing the dialog during a request preserves its status across internal navigation. Reopening it shows the pending request or its outcome. Reloading the page starts a fresh session.
-
-<details>
-<summary>View the audience switch, Healthcare guide and mobile homepage</summary>
-
-![Why Centstone showing job seeker benefits and the control to return to employers](docs/screenshots/why-centstone.webp)
-
-![Healthcare staffing guidance beside a clinical team discussion](docs/screenshots/healthcare.webp)
-
-![Mobile homepage with compact navigation and both audience actions](docs/screenshots/mobile.webp)
-
-</details>
-
-Reduced-motion preferences disable automatic hero rotation and page transitions. The rotating hero has no manual pause control. Full accessibility conformance has not been established.
 
 ## Run locally
 
@@ -123,7 +78,7 @@ The project uses Next.js 16 App Router, React 19 and strict TypeScript. Tailwind
 | [public/centstone](public/centstone) | Brand assets, client images and photography |
 | [tests/unit](tests/unit) | Hiring, search and API tests with mocked delivery |
 
-To refresh the listings, update the records and snapshot date in [careers.json](src/content/careers.json) together. Review the [search tests](tests/unit/job-search.test.mjs) and the Bethel example above when the data changes.
+To refresh the listings, update the records and snapshot date in [careers.json](src/content/careers.json) together. Review the [search tests](tests/unit/job-search.test.mjs) and the expected filter results when the data changes.
 
 ## Verification
 
@@ -136,9 +91,7 @@ npm run test:unit
 npm run build
 ```
 
-The submission passed type checking, linting, **42 unit tests** and the production build. Unit tests mock email delivery.
-
-Separate Chrome checks covered the original 19 redesigned pages and the custom 404 at nine viewport sizes from 360 × 800 to 1920 × 1080. After the three footer pages were added, all 22 pages and the custom 404 were checked at desktop, tablet and mobile sizes. Interaction checks included keyboard navigation, reduced motion, browser history, editable resume defaults and retries. Playwright was used separately and is outside the default npm installation.
+Unit tests mock delivery. Smoke-test the production server at desktop and narrow widths, including direct route loads, history, keyboard focus, reduced motion, job filters, the inquiry recommendation, and resume dialog dismissal and focus restoration. The carousel has no manual pause control. Full accessibility conformance has not been established.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for asset attribution and bundled font licensing.
 

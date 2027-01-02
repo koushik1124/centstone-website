@@ -1,0 +1,31 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: clip;
+  perspective: 1200px;
+  background: radial-gradient(ellipse at center, #284247, #09191c);
+  pointer-events: none;
+  user-select: none;
+}
+.stage * {
+  pointer-events: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+/* The inert section copies omit IDs, including #model-answer. */
+.stage :global(.model-result) > [aria-live] { padding-top: 1.25rem; }
+.stage :global(.model-result) h3 {
+  font-size: clamp(1.6rem, 2.3vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  font-weight: 800;
+  margin-bottom: .75rem;
+}
+.stage :global(.model-result) p { font-size: clamp(1rem, 1.24vw, 1.2rem); line-height: 1.55; }
+.stage :global(.model-result) p + p { margin-top: .55rem; }
+.stage :global(.model-result) b { margin-right: .5em; }
+.stage :global(.model-result) a { margin-top: .65rem; }
+@media (prefers-reduced-motion: reduce) {
+  .stage { display: none; }
+}

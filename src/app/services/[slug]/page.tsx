@@ -1,3 +1,4 @@
+import ServiceLayout from '@/components/immersive/ServiceLayout';
 import InteriorHero from '@/components/InteriorHero';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -54,7 +55,7 @@ export default async function ServiceDetailPage({
   }
 
   return (
-    <div className="detail-page detail-service">
+    <ServiceLayout slug={slug}>
       <InteriorHero
         label={service.name} parent="Services"
         lead={service.introDescription}
@@ -210,6 +211,6 @@ export default async function ServiceDetailPage({
           </Link>
         </div>
       </section>
-    </div>
+    </ServiceLayout>
   );
 }
